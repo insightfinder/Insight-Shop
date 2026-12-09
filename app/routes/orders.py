@@ -95,10 +95,11 @@ def list_orders(
             orders = queries.list_recent_orders(conn, limit)
         items = queries.get_order_items(conn, [o["order_id"] for o in orders]) if orders else []
 
-    by_order: dict[int, list] = {o["order_id"]: [] for o in orders}
-    for item in items:
-        order_id = item.pop("order_id")
-        by_order[order_id].append(item)
-    for o in orders:
-        o["items"] = by_order[o["order_id"]]
+        by_order: dict[int, list] = {o["order_id"]: [] for o in orders}
+        for item in items:
+            order_id = item.pop("order_id")
+            by_order[order_id].append(item)
+        for o in orders:
+            o["items"] = by_order[o["order_id"]]
+
     return {"items": orders}
