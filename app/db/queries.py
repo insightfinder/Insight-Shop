@@ -312,6 +312,8 @@ def list_recent_orders(conn, limit: int) -> list[dict]:
 
 
 def get_order_items(conn, order_ids: list[int]) -> list[dict]:
+    if not order_ids:
+        return []
     return _run(
         "get_order_items",
         conn,
